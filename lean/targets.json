@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-023521-6476-PrimeCountingSubadditivityForLargeArguments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1a54c20a870521b942b92689c3d232325fbe31453a939d1a5854f75ef46b5fa9",
+      "source": {
+        "revision": "ce915bafab46d1a060b42357590069ddaffa9fe0",
+        "path": "README.md",
+        "sha256": "f0ffaed3364ce08936ff551997e137f78e75544a2aacf1771693978932d564da",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1961), p. 221, item 1, equation (I.1.1). Erdős (1985), pp. 80–81, Section 6, equation (15). Erdős Problems #855 specifies both arguments are sufficiently large.",
+        "prior_credit": "Erdős restated the conjecture in 1985 and noted possible earlier attribution to Hardy and Littlewood. Hensley and Richards derived arbitrarily large counterexamples assuming the prime tuples conjecture. Chahal, Elma, Fellini, Vatwani and Vo proved subadditivity on a range depending on the larger argument."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a natural number $N$ such that, for every pair of natural numbers $x,y$ with $x\\ge N$ and $y\\ge N$,\n$$\\pi(x+y)\\le \\pi(x)+\\pi(y)?$$",
+          "title": "Second Hardy–Littlewood conjecture for sufficiently large arguments",
+          "value": "Fixes the common threshold explicitly so that either a proof for all pairs above it or counterexamples beyond every threshold answers the same question."
+        },
+        "zh": {
+          "statement": "是否存在自然数 $N$，使得对每一对满足 $x\\ge N$ 且 $y\\ge N$ 的自然数 $x,y$，都有\n$$\\pi(x+y)\\le \\pi(x)+\\pi(y)?$$",
+          "title": "充分大自变量下的第二哈代–利特尔伍德猜想",
+          "value": "明确两个变量共用的门槛，使门槛以上全体数对的证明与超越每个门槛的反例都能回答同一个问题。"
+        }
+      }
+    }
+  }
 }
