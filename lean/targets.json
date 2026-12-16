@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1a54c20a870521b942b92689c3d232325fbe31453a939d1a5854f75ef46b5fa9",
-      "source": {
-        "revision": "03a1d40c81f21980c948327642257a902063a3a0",
-        "path": "README.md",
-        "sha256": "643e955a171032d297a06cd0433049771f048105ba57ad66c04e6ca111d44d82",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős (1961), p. 221, item 1, equation (I.1.1). Erdős (1985), pp. 80–81, Section 6, equation (15). Erdős Problems #855 specifies both arguments are sufficiently large.",
-        "prior_credit": "Erdős restated the conjecture in 1985 and noted possible earlier attribution to Hardy and Littlewood. Hensley and Richards derived arbitrarily large counterexamples assuming the prime tuples conjecture. Chahal, Elma, Fellini, Vatwani and Vo proved subadditivity on a range depending on the larger argument."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a natural number $N$ such that, for every pair of natural numbers $x,y$ with $x\\ge N$ and $y\\ge N$,\n$$\\pi(x+y)\\le \\pi(x)+\\pi(y)?$$",
@@ -35,7 +23,43 @@
           "title": "充分大自变量下的第二哈代–利特尔伍德猜想",
           "value": "明确两个变量共用的门槛，使门槛以上全体数对的证明与超越每个门槛的反例都能回答同一个问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两个下界都包含等号。若某个 N 可作见证，则 max(N,2) 也可作见证。取 x=y=1 得 π(2)=1>π(1)+π(1)=0，排除 N=0 和 N=1 作为见证。取 x=y=2 则两侧同为 2。",
+        "correspondence": {
+          "conclusion": "结论是 π(x+y)≤π(x)+π(y)，包含等号。经典地取否定得到对任意 N，都存在 x,y≥N 使 π(x)+π(y)<π(x+y)。",
+          "correspondence": "乘积滤子的任意最终集合包含两条尾部的矩形 [a,∞)×[b,∞)，取 N=max(a,b) 得到 Lean 的共同门槛。反过来，[N,∞)×[N,∞) 本身就是乘积滤子的基矩形。",
+          "definitions": "π(n) 是闭区间 [1,n] 内的素数个数，和 Mathlib 的 Nat.primeCounting n 一致。区间 (x,x+y] 内的素数个数为 π(x+y)−π(x)，所以原式也可读为长度为 y 的平移区间的素数数目至多为 π(y)。",
+          "hypotheses": "先选一个自然数 N，再取任意自然数 x、y。在 N≤x 和 N≤y 同时成立的条件下适用不等式。交换 x 与 y 保持两个下界与不等式，允许分析时取 y≤x。",
+          "reviewer": "site-review-mnXGIl2TvChfPCbRR4Q2Uxz-bZ6_rwOERjKplroLLxs",
+          "scope": "登记目标是索引第 855 题的双参数最终命题。另一个文献版本要求在固定下界 2 就成立，若能证明该版本，取 N=2 即可。素数元组假设下每个门槛都有实际反例。无条件成立区间和例外数对密度界均留有未覆盖的合格数对。",
+          "source_statement": "1961 年印刷第 221 页式（I.1.1）和 1985 年第 80 页式（15）给出同一不等式。Erdős Problems #855 的主问题要求两个变量充分大，固定 Formal Conjectures 的 atTop 乘积用同一个自然数门槛等价表达。"
+        },
+        "dependencies": "目标文件导入 Mathlib。题意对照依赖 Nat.primeCounting 的含端点定义及自然数加法与序。素数元组猜想和黎曼猜想仅用于解释特定文献结果。",
+        "domains": "N、x 和 y 都在 ℕ 中取值。三个 π 的自变量分别是自然数 x+y、x、y，三个计数及右侧之和同样是自然数。实数输入和把 π 改为严格小于端点的函数都会改变这里逐对比较的定义。",
+        "evidence": {
+          "audit_sha256": "e9cf07a3f07523c9debeb65cd29d24cce372b48474ebcd9f09389da83c7e194e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f4e400e4b92de6a0ab21756df9b8ca4edb91cd281ad8f32bda53358551e4b81d"
+        },
+        "nonvacuity": "任意有限 N 都允许 x=y=N，整个尾部还包含 (N+k,N+l) 的所有自然数平移。即使只考察 y=N，也要比较无穷多个 x≥N。一个固定数对至多排除 N≤min(x,y) 的见证。",
+        "preparer": "site-publication-03a1d40c81f21980c948327642257a902063a3a0",
+        "reviewer": "site-review-mnXGIl2TvChfPCbRR4Q2Uxz-bZ6_rwOERjKplroLLxs",
+        "source_sha256": "643e955a171032d297a06cd0433049771f048105ba57ad66c04e6ca111d44d82",
+        "target_digest": "1a54c20a870521b942b92689c3d232325fbe31453a939d1a5854f75ef46b5fa9"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1961), p. 221, item 1, equation (I.1.1). Erdős (1985), pp. 80–81, Section 6, equation (15). Erdős Problems #855 specifies both arguments are sufficiently large.",
+        "path": "README.md",
+        "prior_credit": "Erdős restated the conjecture in 1985 and noted possible earlier attribution to Hardy and Littlewood. Hensley and Richards derived arbitrarily large counterexamples assuming the prime tuples conjecture. Chahal, Elma, Fellini, Vatwani and Vo proved subadditivity on a range depending on the larger argument.",
+        "revision": "03a1d40c81f21980c948327642257a902063a3a0",
+        "sha256": "643e955a171032d297a06cd0433049771f048105ba57ad66c04e6ca111d44d82"
+      },
+      "state": "ready",
+      "target_digest": "1a54c20a870521b942b92689c3d232325fbe31453a939d1a5854f75ef46b5fa9"
     }
   }
 }
