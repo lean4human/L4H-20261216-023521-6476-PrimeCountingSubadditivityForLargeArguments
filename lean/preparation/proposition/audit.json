@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "如果 N≥2，输入 (N,N+1) 和 (N+1,N) 都在量词范围内。英语两个 ≥ 和 Lean 两个 ≤ 都允许一个参数恰等于 N。",
+      "clause": "english-statement",
+      "conclusion": "英语的展示式比较合并上界的计数与两个单独计数的和。Lean 以 π(x+y) 为 ≤ 的左项，完整保留等号。",
+      "definitions": "“natural numbers” 对应三个 ℕ 类型。英语式中的 π 每次都是同一个含端点计数函数，因此 π(x+y) 统计至自然数和为止。",
+      "dependencies": "英语题面和 Lean 均可用 π(x+y)−π(x) 等于 (x,x+y] 内的素数数目解释。Lean 直接用自然数加法和 ≤，避开截断减法。",
+      "hypotheses": "“with x≥N and y≥N” 表示同一对输入要满足两条弱不等式。两个箭头等价于以两条下界的合取为前提的单个蕴含。",
+      "nonvacuity": "对每个自然数 N，可以任取一个非负整数 k 并用 (N,N+k) 取得合格输入。这条整行的比较恰由英语的 “every pair” 要求。",
+      "quantifiers": "英语的 “Does there exist” 先引入一个 N，“for every pair” 再让 x 与 y 各自任取。选择 N 时尚未选择任一个参数。",
+      "scope_and_credit": "1961 年式（I.1.1）提供不等式，1985 年式（15）重述它。英语 “for sufficiently large arguments” 与索引第 855 题和固定上游的共同下界吻合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 x=y=2 时 π(4)=2 且 π(2)+π(2)=2，展示了题面指定的非严格比较。相同输入允许出现在两个量词位置。",
+      "clause": "chinese-statement",
+      "conclusion": "中文“都有”把 π(x+y)≤π(x)+π(y) 施加到每个满足下界的配对。严格反向才是某个配对的失败条件。",
+      "definitions": "中文把数对类型明确限定为自然数，形式式中三处 Nat.primeCounting 也分别接收自然数 x+y、x、y。",
+      "dependencies": "交换参数只用到自然数加法交换律和两个相同形式的下界。由此中文无序写法等价于文献常用的 N≤y≤x 分析范围。",
+      "hypotheses": "中文“且”要求同时通过两条下界。把两个 Lean 前提合并成一个合取后，适用的数对集合正好是共同尾部的直积。",
+      "nonvacuity": "固定 N 后每个 x≥N 都可以和 y=x+1 配对。这给出无限多个非对角线的合格输入，也说明两个变量均可变大。",
+      "quantifiers": "中文“是否存在”对应最外层 ∃，“对每一对”要求同一 N 下的 ∀ x y。两个参数可以独立变化，因此只检查一条对角线会遗漏其他数对。",
+      "scope_and_credit": "中文来源说明把两份原刊定位到不等式，把两个变量充分大的范围归于 Erdős Problems 第 855 题，和固定上游的量词一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 (x,y)=(N,N+1) 时第一个下界取等号，第二个下界严格成立。取 (N+1,N) 检查另一个弱下界的端点。",
+      "clause": "natural-domain-and-guards",
+      "conclusion": "在两条箭头的前件成立时，必须得到同一个素数计数不等式。若一个下界失败，则该数对不属于英语限定的比较域。",
+      "definitions": "N≤x 就是 x≥N，比较发生于 ℕ 的通常顺序。每条下界都用同一 N，所以有效数对也可表成 min(x,y)≥N。",
+      "dependencies": "用自然数的线性序可以把两条下界写成 min(x,y) 的单条下界。实际 Lean 直接以两项前提保存原文的 x、y 条件。",
+      "hypotheses": "对于 N≥1，(N+1,N−1) 只满足 x 的下界。此数对验证了两条前提的合取和只约束 max(x,y) 的范围有别。",
+      "nonvacuity": "对任意 N 及一个独立的 B，可取 x=max(N,B)、y=x+1。由此每条尾部直积都含任意大的有序数对。",
+      "quantifiers": "∀ x y : ℕ 展开为两个连续的全称量词。固定 N 后，取 x 的范围和取 y 的范围各由同一条自然数尾部给定。",
+      "scope_and_credit": "1985 年式（15）后用对称性取 y≤x。登记的双全称保留对称关系，限制到排序后的三角区域也会得到同一个最终命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=2 时 π(n)=1，当 n=1 时 π(n)=0。素数端点 2 是否计入可直接区分目标定义和严格小于端点的计数。",
+      "clause": "english-inclusive-prime-count",
+      "conclusion": "定义使 π(x+y)−π(x) 在整数上等于 (x,x+y] 的素数数目。因此 Lean 不等式与这段长度 y 的区间至多含 π(y) 个素数等价。",
+      "definitions": "Mathlib 将 Nat.primeCounting n 定义为不超过 n 的素数数目。以 n=3 检查，计数包括 2 和 3，结果为 2。",
+      "dependencies": "Mathlib 文档给出 Nat.primeCounting 的含端点语义，并把上游 Nat.Prime 作用域的 π 映射到这个同名函数。",
+      "hypotheses": "计算 π(n) 本身只需自然数 n。N≤x 与 N≤y 限制的是比较何时被要求，且 x+y 作为自然数可以直接输入计数函数。",
+      "nonvacuity": "素数端点可以出现在合格输入中，因为在任意 N 以上都有素数 p。取 x=p、y=p 时，右侧两个计数都计入 p。",
+      "quantifiers": "英语的 n 是给计数函数解释用的任意自然数。实例化 n 为 x+y、x 或 y 后，三次计数仍在同一对外层全称变量下。",
+      "scope_and_credit": "1961 年 §I 第 1 题的 “not exceeding” 直接支持这一端点约定。公开索引使用闭区间 [1,x] 给出相同计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取合数端点 n=4，计数仍为 2。取素数端点 n=5，计数升为 3，恰好说明只有素数端点会使含端点的计数增加。",
+      "clause": "chinese-inclusive-prime-count",
+      "conclusion": "中文定义使 π(5)=3、π(3)=2、π(2)=1。取 x=3、y=2 所得等式 3=2+1 验证三项的端点和右侧相加方式。",
+      "definitions": "“不超过”包含端点，π(n+1) 与 π(n) 的差在 n+1 是素数时为 1，其余时候为 0。这也是 Nat.primeCounting 的逐点含义。",
+      "dependencies": "Nat.primeCounting 的值域是 ℕ。右侧使用自然数加法，与中文“个数”之和吻合。把式子移项解释区间数目时可用整数。",
+      "hypotheses": "自然数相加仍为自然数，所以 x+y 的计数使用相同定义。即使需要检查 N≤x 和 N≤y，计数函数也无需额外的素数假设。",
+      "nonvacuity": "对任意 N，存在大于 N 的素数 p。用 p 和 p+1 作为两个参数，含端点定义在共同门槛以上仍有实质影响。",
+      "quantifiers": "中文对任意自然数输入 n 定义 π，题面的 x、y 则由各自的全称量词选取。三个具体输入都用这一条定义。",
+      "scope_and_credit": "中文“不超过 n”忠实表达了 Erdős 1961 年第 221 页的定义，也和索引的 [1,n] 及上游 π 记号相合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 M=max(N,2) 可以把可能见证限制在至少 2。这个替换利用尾部包含关系，固定令 N=2 则需要额外结论。",
+      "clause": "shared-independent-threshold",
+      "conclusion": "找到共同见证后，同一个不等式需要在整个尾部成立。否定则要求每个候选门槛都有一对双坐标过线的严格反例。",
+      "definitions": "共同门槛是自然数尾部 [N,∞) 的起点。上游乘积滤子的基矩形若分别从 a、b 开始，可令 N=max(a,b) 内接一块方形尾部。",
+      "dependencies": "等价证明只用自然数序的传递性、最大值和直积滤子的矩形基。Lean 文件用存在量词和两个守卫表达该数学结构。",
+      "hypotheses": "若 N 给出见证，任取 M≥N 并假设 M≤x 与 M≤y，由序的传递性即得原来两条下界。这说明增大见证保留结论。",
+      "nonvacuity": "即使见证取很大，(N,N) 也满足两条下界，任意给定 B 后还有 x=y=max(N,B) 的输入，因此不存在空尾部。",
+      "quantifiers": "∃ N 放在两个全称量词之前，所以见证独立于整对输入。若把 ∃ N 移到全称量词之后，就能用 N=max(x,y)+1 让前提失效。",
+      "scope_and_credit": "固定 Formal Conjectures 的注释明确 “for all x, y ≥ N for some N”。1961 与 1985 的相应公式都只明写数学关系，门槛有独立索引依据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对于 (2,2)，两侧同为 2。对于 (1,1)，左边 1、右边 0。两个例子同时检验等号的归属和不等号的方向。",
+      "clause": "displayed-subadditivity",
+      "conclusion": "严格反向式为 π(x)+π(y)<π(x+y)。自然数序的线性性保证这正是原有 ≤ 的否定，从而可用来陈述每个门槛的反例。",
+      "definitions": "左侧计算到参数和 x+y 为止。右侧先分别计算 π(x) 与 π(y) 再相加。输入中的加法和计数值上的加法各有自己的位置。",
+      "dependencies": "Lean 直接比较三个 Mathlib 计数相应构成的两个自然数。KaTeX 0.19.1 将两种语言的展示式均渲染为同一方向的 ≤。",
+      "hypotheses": "比较的适用条件仅为两个自然数参数同时达到门槛。例如 y=N 且 x≥N 时仍适用，回避了只在 y 与 x 同阶时成立的范围限制。",
+      "nonvacuity": "固定 y=N 后仍有无穷多个 x≥N。显示的不等式逐一比较这些区间，某个依赖 x 且趋于无穷的 y 下界无法覆盖整行。",
+      "quantifiers": "展示式中的 x、y 由两种语言紧邻的题句绑定。Lean 的不等式则位于相同 ∃ N、∀ x y 和两个下界之后。",
+      "scope_and_credit": "1961 年式（I.1.1）和 1985 年式（15）的扫描均显示 ≤。Straus 的式（16）所用 2π(y/2) 属于另一条研究命题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4e400e4b92de6a0ab21756df9b8ca4edb91cd281ad8f32bda53358551e4b81d",
+  "repository": "lean4human/L4H-20261216-023521-6476-PrimeCountingSubadditivityForLargeArguments",
+  "reviewer_operation": "site-review-mnXGIl2TvChfPCbRR4Q2Uxz-bZ6_rwOERjKplroLLxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "两份原刊扫描逐项给出含端点计数及同一条非严格不等式，索引第 855 题给出双参数最终范围，固定上游以乘积滤子确认可以用一个共同门槛表达该范围。英文和中文分别锚定完整句子与公式，单列的自然数下界、端点定义、共用见证及结论覆盖 Lean 中每个会改变真值的组成部分。对称性允许 y≤x，且选择 a、b 两个尾部起点等价于选 max(a,b)。这给出从文本到 Lean 和从 Lean 到文本的两向对应。",
+  "source_digest": "643e955a171032d297a06cd0433049771f048105ba57ad66c04e6ca111d44d82",
+  "target_id": "proposition"
+}
